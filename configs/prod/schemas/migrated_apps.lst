@@ -10,7 +10,6 @@ remediations
 playbook-dispatcher
 patch
 advisor
-tasks
 compliance
 vulnerability
 malware-detection
