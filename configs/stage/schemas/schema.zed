@@ -138,8 +138,6 @@ definition rbac/platform {
 	permission subscriptions_report_view = t_binding->subscriptions_report_view
 	permission subscriptions_workspaces_read = t_binding->subscriptions_workspaces_read
 	permission subscriptions_workspaces_write = t_binding->subscriptions_workspaces_write
-	permission tasks_task_edit = t_binding->tasks_task_edit
-	permission tasks_task_view = t_binding->tasks_task_view
 	permission vulnerability_advanced_report_view = (inventory_host_view & vulnerability_advanced_report_view_assigned)
 	permission vulnerability_advanced_report_view_assigned = t_binding->vulnerability_advanced_report_view_assigned
 	permission vulnerability_cve_business_risk_and_status_edit = t_binding->vulnerability_cve_business_risk_and_status_edit
@@ -712,20 +710,6 @@ definition rbac/role {
 	relation t_subscriptions_workspaces_read: rbac/principal:*
 	permission subscriptions_workspaces_write = t_subscriptions_workspaces_write + subscriptions_workspaces_all + subscriptions_all_write + subscriptions_all_all + all_all_all + t_child->subscriptions_workspaces_write
 	relation t_subscriptions_workspaces_write: rbac/principal:*
-	permission tasks_all_all = t_tasks_all_all
-	relation t_tasks_all_all: rbac/principal:*
-	permission tasks_all_read = t_tasks_all_read
-	relation t_tasks_all_read: rbac/principal:*
-	permission tasks_all_write = t_tasks_all_write
-	relation t_tasks_all_write: rbac/principal:*
-	permission tasks_task_all = t_tasks_task_all
-	relation t_tasks_task_all: rbac/principal:*
-	permission tasks_task_edit = tasks_task_write + tasks_task_all + tasks_all_write + tasks_all_all + all_all_all + t_child->tasks_task_edit
-	permission tasks_task_read = t_tasks_task_read
-	relation t_tasks_task_read: rbac/principal:*
-	permission tasks_task_view = tasks_task_read + tasks_task_all + tasks_all_read + tasks_all_all + all_all_all + t_child->tasks_task_view
-	permission tasks_task_write = t_tasks_task_write
-	relation t_tasks_task_write: rbac/principal:*
 	permission vulnerability_advanced_report_all = t_vulnerability_advanced_report_all
 	relation t_vulnerability_advanced_report_all: rbac/principal:*
 	permission vulnerability_advanced_report_read = t_vulnerability_advanced_report_read
@@ -866,8 +850,6 @@ definition rbac/role_binding {
 	permission subscriptions_report_view = (subject & t_role->subscriptions_report_view)
 	permission subscriptions_workspaces_read = (subject & t_role->subscriptions_workspaces_read)
 	permission subscriptions_workspaces_write = (subject & t_role->subscriptions_workspaces_write)
-	permission tasks_task_edit = (subject & t_role->tasks_task_edit)
-	permission tasks_task_view = (subject & t_role->tasks_task_view)
 	permission vulnerability_advanced_report_view_assigned = (subject & t_role->vulnerability_advanced_report_view_assigned)
 	permission vulnerability_cve_business_risk_and_status_edit = (subject & t_role->vulnerability_cve_business_risk_and_status_edit)
 	permission vulnerability_report_and_export_view_assigned = (subject & t_role->vulnerability_report_and_export_view_assigned)
@@ -985,8 +967,6 @@ definition rbac/tenant {
 	permission subscriptions_report_view = t_binding->subscriptions_report_view + t_platform->subscriptions_report_view
 	permission subscriptions_workspaces_read = t_binding->subscriptions_workspaces_read + t_platform->subscriptions_workspaces_read
 	permission subscriptions_workspaces_write = t_binding->subscriptions_workspaces_write + t_platform->subscriptions_workspaces_write
-	permission tasks_task_edit = t_binding->tasks_task_edit + t_platform->tasks_task_edit
-	permission tasks_task_view = t_binding->tasks_task_view + t_platform->tasks_task_view
 	permission tenant = t_tenant
 	relation t_tenant: rbac/tenant
 	permission vulnerability_advanced_report_view = (inventory_host_view & vulnerability_advanced_report_view_assigned)
@@ -1131,8 +1111,6 @@ definition rbac/workspace {
 	permission subscriptions_report_view = t_binding->subscriptions_report_view + t_parent->subscriptions_report_view
 	permission subscriptions_workspaces_read = t_binding->subscriptions_workspaces_read + t_parent->subscriptions_workspaces_read
 	permission subscriptions_workspaces_write = t_binding->subscriptions_workspaces_write + t_parent->subscriptions_workspaces_write
-	permission tasks_task_edit = t_binding->tasks_task_edit + t_parent->tasks_task_edit
-	permission tasks_task_view = t_binding->tasks_task_view + t_parent->tasks_task_view
 	permission tenant = t_tenant + t_parent->tenant
 	relation t_tenant: rbac/tenant
 	permission view = inventory_group_view + rbac_workspace_view

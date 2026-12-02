@@ -1207,7 +1207,7 @@ objects:
             "system": true,
             "platform_default": false,
             "admin_default": false,
-            "version": 9,
+            "version": 10,
             "access": [
               {
                 "permission": "advisor:*:*"
@@ -1310,9 +1310,6 @@ objects:
               },
               {
                 "permission": "staleness:staleness:write"
-              },
-              {
-                "permission": "tasks:*:*"
               },
               {
                 "permission": "vulnerability:*:*"
@@ -1448,39 +1445,6 @@ objects:
               },
               {
                 "permission": "subscriptions:workspaces:read"
-              }
-            ]
-          }
-        ]
-      }
-    tasks.json: |
-      {
-        "roles": [
-          {
-            "name": "Tasks administrator",
-            "description": "Perform any available operation on any Tasks resource.",
-            "system": true,
-            "platform_default": false,
-            "admin_default": true,
-            "version": 5,
-            "access": [
-              {
-                "permission": "tasks:*:*"
-              },
-              {
-                "permission": "playbook-dispatcher:tasks_run:read"
-              },
-              {
-                "permission": "playbook-dispatcher:run:read",
-                "resourceDefinitions": [
-                  {
-                    "attributeFilter": {
-                      "key": "service",
-                      "operation": "equal",
-                      "value": "tasks"
-                    }
-                  }
-                ]
               }
             ]
           }
