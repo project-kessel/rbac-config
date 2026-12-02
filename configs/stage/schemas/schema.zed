@@ -78,6 +78,11 @@ definition rbac/platform {
 	permission inventory_host_view = t_binding->inventory_host_view
 	permission inventory_view_update = t_binding->inventory_view_update
 	permission inventory_view_view = t_binding->inventory_view_view
+	permission lightwell_packages_backports_read = t_binding->lightwell_packages_backports_read
+	permission lightwell_packages_novel_read = t_binding->lightwell_packages_novel_read
+	permission lightwell_packages_rebuilds_read = t_binding->lightwell_packages_rebuilds_read
+	permission lightwell_submission_read = t_binding->lightwell_submission_read
+	permission lightwell_submission_upload = t_binding->lightwell_submission_upload
 	permission malware_malware_acknowledge = (inventory_host_view & malware_malware_acknowledge_assigned)
 	permission malware_malware_acknowledge_assigned = t_binding->malware_malware_acknowledge_assigned
 	permission malware_malware_edit = (inventory_host_view & malware_malware_edit_assigned)
@@ -419,15 +424,29 @@ definition rbac/role {
 	relation t_inventory_views_read: rbac/principal:*
 	permission inventory_views_write = t_inventory_views_write
 	relation t_inventory_views_write: rbac/principal:*
-	permission lightwell_packages_backports_read = t_lightwell_packages_backports_read
+	permission lightwell_all_all = t_lightwell_all_all
+	relation t_lightwell_all_all: rbac/principal:*
+	permission lightwell_all_read = t_lightwell_all_read
+	relation t_lightwell_all_read: rbac/principal:*
+	permission lightwell_all_upload = t_lightwell_all_upload
+	relation t_lightwell_all_upload: rbac/principal:*
+	permission lightwell_packages_backports_all = t_lightwell_packages_backports_all
+	relation t_lightwell_packages_backports_all: rbac/principal:*
+	permission lightwell_packages_backports_read = t_lightwell_packages_backports_read + lightwell_packages_backports_all + lightwell_all_read + lightwell_all_all + all_all_all + t_child->lightwell_packages_backports_read
 	relation t_lightwell_packages_backports_read: rbac/principal:*
-	permission lightwell_packages_novel_read = t_lightwell_packages_novel_read
+	permission lightwell_packages_novel_all = t_lightwell_packages_novel_all
+	relation t_lightwell_packages_novel_all: rbac/principal:*
+	permission lightwell_packages_novel_read = t_lightwell_packages_novel_read + lightwell_packages_novel_all + lightwell_all_read + lightwell_all_all + all_all_all + t_child->lightwell_packages_novel_read
 	relation t_lightwell_packages_novel_read: rbac/principal:*
-	permission lightwell_packages_rebuilds_read = t_lightwell_packages_rebuilds_read
+	permission lightwell_packages_rebuilds_all = t_lightwell_packages_rebuilds_all
+	relation t_lightwell_packages_rebuilds_all: rbac/principal:*
+	permission lightwell_packages_rebuilds_read = t_lightwell_packages_rebuilds_read + lightwell_packages_rebuilds_all + lightwell_all_read + lightwell_all_all + all_all_all + t_child->lightwell_packages_rebuilds_read
 	relation t_lightwell_packages_rebuilds_read: rbac/principal:*
-	permission lightwell_submission_read = t_lightwell_submission_read
+	permission lightwell_submission_all = t_lightwell_submission_all
+	relation t_lightwell_submission_all: rbac/principal:*
+	permission lightwell_submission_read = t_lightwell_submission_read + lightwell_submission_all + lightwell_all_read + lightwell_all_all + all_all_all + t_child->lightwell_submission_read
 	relation t_lightwell_submission_read: rbac/principal:*
-	permission lightwell_submission_upload = t_lightwell_submission_upload
+	permission lightwell_submission_upload = t_lightwell_submission_upload + lightwell_submission_all + lightwell_all_upload + lightwell_all_all + all_all_all + t_child->lightwell_submission_upload
 	relation t_lightwell_submission_upload: rbac/principal:*
 	permission malware_detection_acknowledgements_all = t_malware_detection_acknowledgements_all
 	relation t_malware_detection_acknowledgements_all: rbac/principal:*
@@ -791,6 +810,11 @@ definition rbac/role_binding {
 	permission inventory_host_view = (subject & t_role->inventory_host_view)
 	permission inventory_view_update = (subject & t_role->inventory_view_update)
 	permission inventory_view_view = (subject & t_role->inventory_view_view)
+	permission lightwell_packages_backports_read = (subject & t_role->lightwell_packages_backports_read)
+	permission lightwell_packages_novel_read = (subject & t_role->lightwell_packages_novel_read)
+	permission lightwell_packages_rebuilds_read = (subject & t_role->lightwell_packages_rebuilds_read)
+	permission lightwell_submission_read = (subject & t_role->lightwell_submission_read)
+	permission lightwell_submission_upload = (subject & t_role->lightwell_submission_upload)
 	permission malware_malware_acknowledge_assigned = (subject & t_role->malware_malware_acknowledge_assigned)
 	permission malware_malware_edit_assigned = (subject & t_role->malware_malware_edit_assigned)
 	permission malware_malware_view_assigned = (subject & t_role->malware_malware_view_assigned)
@@ -896,6 +920,11 @@ definition rbac/tenant {
 	permission inventory_host_view = t_binding->inventory_host_view + t_platform->inventory_host_view
 	permission inventory_view_update = t_binding->inventory_view_update + t_platform->inventory_view_update
 	permission inventory_view_view = t_binding->inventory_view_view + t_platform->inventory_view_view
+	permission lightwell_packages_backports_read = t_binding->lightwell_packages_backports_read + t_platform->lightwell_packages_backports_read
+	permission lightwell_packages_novel_read = t_binding->lightwell_packages_novel_read + t_platform->lightwell_packages_novel_read
+	permission lightwell_packages_rebuilds_read = t_binding->lightwell_packages_rebuilds_read + t_platform->lightwell_packages_rebuilds_read
+	permission lightwell_submission_read = t_binding->lightwell_submission_read + t_platform->lightwell_submission_read
+	permission lightwell_submission_upload = t_binding->lightwell_submission_upload + t_platform->lightwell_submission_upload
 	permission malware_malware_acknowledge = (inventory_host_view & malware_malware_acknowledge_assigned)
 	permission malware_malware_acknowledge_assigned = t_binding->malware_malware_acknowledge_assigned + t_platform->malware_malware_acknowledge_assigned
 	permission malware_malware_edit = (inventory_host_view & malware_malware_edit_assigned)
@@ -1036,6 +1065,11 @@ definition rbac/workspace {
 	permission inventory_host_view = t_binding->inventory_host_view + t_parent->inventory_host_view
 	permission inventory_view_update = t_binding->inventory_view_update + t_parent->inventory_view_update
 	permission inventory_view_view = t_binding->inventory_view_view + t_parent->inventory_view_view
+	permission lightwell_packages_backports_read = t_binding->lightwell_packages_backports_read + t_parent->lightwell_packages_backports_read
+	permission lightwell_packages_novel_read = t_binding->lightwell_packages_novel_read + t_parent->lightwell_packages_novel_read
+	permission lightwell_packages_rebuilds_read = t_binding->lightwell_packages_rebuilds_read + t_parent->lightwell_packages_rebuilds_read
+	permission lightwell_submission_read = t_binding->lightwell_submission_read + t_parent->lightwell_submission_read
+	permission lightwell_submission_upload = t_binding->lightwell_submission_upload + t_parent->lightwell_submission_upload
 	permission malware_malware_acknowledge = (inventory_host_view & malware_malware_acknowledge_assigned)
 	permission malware_malware_acknowledge_assigned = t_binding->malware_malware_acknowledge_assigned + t_parent->malware_malware_acknowledge_assigned
 	permission malware_malware_edit = (inventory_host_view & malware_malware_edit_assigned)
