@@ -7,7 +7,7 @@
       "system": true,
       "platform_default": false,
       "admin_default": false,
-      "version": 4,
+      "version": 5,
       "access": [
         {
           "permission": "advisor:*:read"
@@ -32,12 +32,6 @@
         },
         {
           "permission": "content-sources:templates:read"
-        },
-        {
-          "permission": "idmsvc:domains:list"
-        },
-        {
-          "permission": "idmsvc:domains:read"
         },
         {
           "permission": "integrations:endpoints:read"
@@ -99,7 +93,7 @@
       "system": true,
       "platform_default": false,
       "admin_default": false,
-      "version": 4,
+      "version": 5,
       "access": [
         {
           "permission": "advisor:*:*"
@@ -130,12 +124,6 @@
         },
         {
           "permission": "integrations:*:*"
-        },
-        {
-          "permission": "idmsvc:domains:list"
-        },
-        {
-          "permission": "idmsvc:domains:read"
         },
         {
           "permission": "inventory:hosts:read"
@@ -236,7 +224,7 @@
       "system": true,
       "platform_default": false,
       "admin_default": false,
-      "version": 4,
+      "version": 5,
       "access": [
         {
           "permission": "advisor:*:*"
@@ -264,24 +252,6 @@
         },
         {
           "permission": "content-sources:repositories:upload"
-        },
-        {
-          "permission": "idmsvc:token:create"
-        },
-        {
-          "permission": "idmsvc:domains:list"
-        },
-        {
-          "permission": "idmsvc:domains:read"
-        },
-        {
-          "permission": "idmsvc:domains:create"
-        },
-        {
-          "permission": "idmsvc:domains:update"
-        },
-        {
-          "permission": "idmsvc:domains:delete"
         },
         {
           "permission": "integrations:*:*"
