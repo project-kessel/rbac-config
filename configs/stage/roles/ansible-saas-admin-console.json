@@ -19,20 +19,6 @@
           "permission": "ansible-saas-admin-console:private-link:delete"
         }
       ]
-    },
-    {
-      "name": "Ansible as a Service Private Link viewer",
-      "display_name": "Ansible as a Service Private Link viewer",
-      "description": "View Private Link connectivity configuration on Ansible as a Service instances.",
-      "system": true,
-      "platform_default": true,
-      "admin_default": false,
-      "version": 2,
-      "access": [
-        {
-          "permission": "ansible-saas-admin-console:private-link:read"
-        }
-      ]
     }
   ]
 }
