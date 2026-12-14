@@ -371,20 +371,6 @@ definition rbac/role {
 	relation t_export_users_read: rbac/principal:*
 	permission hybrid_committed_spend_reports_read = t_hybrid_committed_spend_reports_read
 	relation t_hybrid_committed_spend_reports_read: rbac/principal:*
-	permission idmsvc_all_all = t_idmsvc_all_all
-	relation t_idmsvc_all_all: rbac/principal:*
-	permission idmsvc_domains_create = t_idmsvc_domains_create
-	relation t_idmsvc_domains_create: rbac/principal:*
-	permission idmsvc_domains_delete = t_idmsvc_domains_delete
-	relation t_idmsvc_domains_delete: rbac/principal:*
-	permission idmsvc_domains_list = t_idmsvc_domains_list
-	relation t_idmsvc_domains_list: rbac/principal:*
-	permission idmsvc_domains_read = t_idmsvc_domains_read
-	relation t_idmsvc_domains_read: rbac/principal:*
-	permission idmsvc_domains_update = t_idmsvc_domains_update
-	relation t_idmsvc_domains_update: rbac/principal:*
-	permission idmsvc_token_create = t_idmsvc_token_create
-	relation t_idmsvc_token_create: rbac/principal:*
 	permission integrations_all_all = t_integrations_all_all
 	relation t_integrations_all_all: rbac/principal:*
 	permission integrations_all_read = t_integrations_all_read
