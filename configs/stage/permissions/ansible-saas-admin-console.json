@@ -1,0 +1,27 @@
+{
+    "private-link": [
+        {
+            "verb": "read",
+            "description": "View Private Link connectivity configuration on Ansible as a Service instances."
+        },
+        {
+            "verb": "create",
+            "description": "Create Private Link connectivity configuration on Ansible as a Service instances.",
+            "requires": [
+                "read"
+            ]
+        },
+        {
+            "verb": "delete",
+            "description": "Remove Private Link connectivity configuration from Ansible as a Service instances.",
+            "requires": [
+                "read"
+            ]
+        }
+    ],
+    "*": [
+        {
+            "verb": "*"
+        }
+    ]
+}
