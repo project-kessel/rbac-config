@@ -1,0 +1,18 @@
+{
+  "roles": [
+    {
+      "name": "Export administrator",
+      "display_name": "Export administrator",
+      "description": "Export user data to CSV from User Access.",
+      "system": true,
+      "platform_default": false,
+      "admin_default": true,
+      "version": 2,
+      "access": [
+        {
+          "permission": "export:users:read"
+        }
+      ]
+    }
+  ]
+}
