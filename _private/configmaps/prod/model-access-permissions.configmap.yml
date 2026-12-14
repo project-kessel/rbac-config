@@ -245,6 +245,14 @@ objects:
               }
           ]
       }
+    export.json: |
+      {
+          "users": [
+              {
+                  "verb": "read"
+              }
+          ]
+      }
     hybrid-committed-spend.json: |
       {
           "reports": [
