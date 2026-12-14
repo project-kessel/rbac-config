@@ -1,0 +1,6 @@
+version 0.1
+namespace export
+
+import rbac
+
+@rbac.add_unified_permission(app:'export', resource:'users', verb:'read');
