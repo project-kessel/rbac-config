@@ -20,6 +20,7 @@ configs/
     roles/<app>.json        # One file per app; contains a "roles" array
     schemas/
       src/*.ksl             # KSL source files for Kessel/SpiceDB
+      src/*.json            # Generated KSIL modules; edit upstream Starlark sources
       migrated_apps.lst     # Apps using V2 authorization
       schema.zed            # GENERATED -- never edit manually
 schemas/
@@ -32,7 +33,7 @@ _private/                   # Generated artifacts -- never edit
 
 ### Stage-First, Always
 
-All changes go to `configs/stage/` first. Promote to `configs/prod/` only after stage validation. Stage and prod can intentionally diverge (different versions, different `migrated_apps.lst` entries, stage-only KSL files like `subscriptions.ksl`). Never blindly copy stage files to prod.
+All changes go to `configs/stage/` first. Promote to `configs/prod/` only after stage validation. Stage and prod can intentionally diverge (different versions, different `migrated_apps.lst` entries, or stage-only schema modules such as `lightwell.json`). `subscriptions.json` is present in both environments. Never blindly copy stage files to prod.
 
 ### File Naming Determines Identity
 
