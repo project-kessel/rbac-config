@@ -7,7 +7,7 @@ This repository defines RBAC (Role-Based Access Control) permissions and roles f
 **Key directories:**
 - `configs/(stage|prod)/permissions/` -- permission definitions per application
 - `configs/(stage|prod)/roles/` -- role definitions per application (including external roles)
-- `configs/(stage|prod)/schemas/` -- Kessel schema files (KSL source + generated SpiceDB ZED)
+- `configs/(stage|prod)/schemas/`: KSL sources, generated KSIL JSON modules, and generated SpiceDB ZED
 - `_private/configmaps/(stage|prod|fedramp-stage|fedramp-prod)/` -- auto-generated ConfigMaps (never edit manually)
 - `schemas/` -- JSON Schema files for validating permissions and roles
 
@@ -99,6 +99,8 @@ External roles bridge RBAC with external tenant systems. They are defined in rol
 
 KSL (Kessel Schema Language) source files live in `configs/<env>/schemas/src/*.ksl`. They define relationship-based authorization schemas that compile into SpiceDB-compatible `.zed` files.
 
+The same directories contain generated KSIL (Kessel Schema Intermediate Language) JSON modules compiled alongside the KSL sources. Edit their Starlark sources in [starlark-unified-schema](https://github.com/project-kessel/starlark-unified-schema/tree/main/schema), not the generated JSON directly. `rbac_v1_permissions.json` is a separate gitignored build artifact.
+
 ### App Migration Lists
 
 - `migrated_apps.lst` -- apps fully migrated to Kessel V2 authorization (notifications, integrations, rbac, inventory, etc.)
@@ -116,7 +118,7 @@ Three extension macros from `rbac.ksl` control how permissions are exposed:
 
 ### Stage vs. Prod Schema Parity
 
-Stage may include additional KSL files not yet in prod (e.g., `subscriptions.ksl` exists in stage but not prod). The `migrated_apps.lst` may also differ between environments. Always check both when adding a new app's schema.
+Schema inventories can differ between environments. For example, [lightwell.json](../configs/stage/schemas/src/lightwell.json) is a stage-only KSIL module, while `subscriptions.json` is present in [stage](../configs/stage/schemas/src/subscriptions.json) and [prod](../configs/prod/schemas/src/subscriptions.json). Lightwell's permission and role configs are also currently stage-only. The `migrated_apps.lst` may differ between environments. Check both inventories when adding or promoting an app's schema.
 
 ## GitHub Action Integrations
 
@@ -167,7 +169,7 @@ The `integrations` and `notifications` applications are tightly coupled but sepa
 - `integrations.json` (permissions) defines `endpoints` resource with `read`/`write` verbs
 - `notifications.json` (permissions) defines `notifications` (read/write) and `events` (read-only) resources
 - The `notifications.json` (roles) bundles both apps: the Notifications administrator gets `notifications:*:*` and `integrations:*:*`, while the viewer gets `notifications:notifications:read` and `integrations:endpoints:read`
-- In KSL, both apps share the `notifications` namespace in `notifications.ksl`
+- Both apps share the `notifications` namespace in the generated KSIL module `notifications.json` in [stage](../configs/stage/schemas/src/notifications.json) and [prod](../configs/prod/schemas/src/notifications.json)
 
 ## Local Development with Makefile
 

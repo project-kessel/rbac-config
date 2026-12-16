@@ -38,7 +38,7 @@ Uses `project-kessel/rbac-config-actions/validate-permission-dependencies` again
 The pipeline generates V1-only permissions data and then compiles KSL schemas for both environments:
 
 - **V1 permissions generation**: Reads `configs/{stage,prod}/permissions/*.json` and `configs/{stage,prod}/schemas/*.lst` files to produce `configs/{stage,prod}/schemas/src/rbac_v1_permissions.json` (gitignored build artifact)
-- **Schema compilation**: Uses `project-kessel/rbac-config-actions/validate-schema` to compile `.ksl` source files plus the generated JSON into `configs/{stage,prod}/schemas/schema.zed`
+- **Schema compilation**: Uses `project-kessel/rbac-config-actions/validate-schema` to compile `.ksl` source files, generated KSIL JSON modules, and the V1 permissions artifact into `configs/{stage,prod}/schemas/schema.zed`
 
 The `.lst` files (`migrated_apps.lst`, `hostsonly_apps.lst`) control which apps get V1-only permission entries in the generated schema.
 
@@ -123,6 +123,7 @@ configs/
     roles/*.json            # Role definitions per app
     schemas/
       src/*.ksl             # KSL schema source files
+      src/*.json            # Generated KSIL modules and V1 permissions artifact
       *.lst                 # App migration lists (migrated_apps.lst, hostsonly_apps.lst)
       schema.zed            # Generated SpiceDB schema (DO NOT edit manually)
   prod/                     # Production environment (deployed Thursdays)
@@ -137,9 +138,9 @@ _private/
 
 ## Key Rules for Making Changes
 
-1. **Never edit `schema.zed` directly** -- it is generated. Edit `.ksl` files in `configs/{env}/schemas/src/` instead.
+1. **Never edit `schema.zed` or KSIL JSON modules directly**: edit `.ksl` files in `configs/{env}/schemas/src/` or the [upstream Starlark sources](https://github.com/project-kessel/starlark-unified-schema/tree/main/schema), respectively.
 2. **Never commit `rbac_v1_permissions.json`** -- it is gitignored and generated during CI/build.
-3. **Stage and prod are independent** -- changes can differ between environments. Stage has `subscriptions.ksl` which prod does not; the `.lst` files may differ.
+3. **Stage and prod are independent**: schema inventories and `.lst` files can differ. `lightwell.json` is currently stage-only; `subscriptions.json` exists in both. Check each environment's `schemas/src/` before testing or promoting a change.
 4. **Permission file names are app names** -- the filename (minus `.json`) becomes the app namespace in permission strings (e.g., `rbac.json` defines permissions for `rbac:*:*`).
 5. **Role version must be incremented** when updating a role, or the RBAC service will not pick up the change.
 6. **Both environments must pass** -- CI validates stage and prod independently. A KSL syntax error in only one environment will still block the PR.
