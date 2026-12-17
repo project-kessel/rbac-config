@@ -28,6 +28,7 @@ Detailed guidance lives in dedicated files -- the README covers only getting sta
 
 | Document | Description |
 |----------|-------------|
+| [Architecture](ARCHITECTURE.md) | Configuration and schema pipelines, migration inventory, and deployment |
 | [AGENTS.md](AGENTS.md) | Repository layout, conventions, common pitfalls, and PR workflow -- the primary reference for both humans and AI agents |
 | [Security Guidelines](docs/security-guidelines.md) | Permission format, role flags, privilege escalation risks, CI security checks |
 | [API Contracts Guidelines](docs/api-contracts-guidelines.md) | JSON schema contracts, field specifications, naming conventions |
