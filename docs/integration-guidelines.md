@@ -30,7 +30,28 @@ This repository defines RBAC (Role-Based Access Control) permissions and roles f
 
 ### Critical Rule: Never Edit Generated Files
 
-The files under `_private/configmaps/` are generated artifacts. The `convert-config` action produces four environment variants (stage, prod, fedramp-stage, fedramp-prod) from the two source directories (stage, prod). FedRAMP configmaps use empty templates with `qontract.recycle: "true"` annotations. All edits must be made in `configs/` source files.
+The files under `_private/configmaps/` are generated artifacts, not source of truth. The `convert-config` action converts the stage and prod source directories into ConfigMap templates. The repository also contains empty FedRAMP templates with `qontract.recycle: "true"` annotations. Make edits in `configs/`, not in these artifacts.
+
+### RBAC Service Consumption Contract
+
+For each of stage and prod, conversion packages the files in `configs/<env>/roles/` into the `rbac-config` ConfigMap template at `_private/configmaps/<env>/rbac-config.yml`. It packages `configs/<env>/permissions/` into `model-access-permissions.configmap.yml`. Each JSON filename becomes a ConfigMap data key. After the automated generation PR and app-interface deployment described above, the service's [ClowdApp template](https://github.com/project-kessel/insights-rbac/blob/master/deploy/rbac-clowdapp.yml) mounts these ConfigMaps in the service, worker, and separately invoked seed job:
+
+| Default ConfigMap (parameter) | Mount directory | Input |
+| --- | --- | --- |
+| `rbac-config` (`CONFIG_MAP_NAME`) | `/opt/rbac/rbac/management/role/definitions` | Role JSON files and their `roles` lists |
+| `model-access-permissions` (`MODEL_ACCESS_PERMISSIONS`) | `/opt/rbac/rbac/management/role/permissions` | Permission JSON files, with each basename used as its application namespace |
+
+Updating the mounted files alone does not seed the database. When `MIGRATE_AND_SEED_ON_INIT` is true, the [init script](https://github.com/project-kessel/insights-rbac/blob/master/deploy/init-container-setup.sh) runs migrations and plain `manage.py seeds`, which seeds permissions, roles, then groups. The service init defaults to true and worker init to false; deployments can override these values. Separate application-startup seeding flags are disabled in the ClowdApp service and worker. Inspect seed logs to confirm success: the wrapper logs exceptions per seed type.
+
+Roles are matched by immutable `name` in the public tenant. For an existing V1 role, a changed `version` triggers an update of its attributes and access; an unchanged version normally leaves them unchanged, even if the JSON differs. V2 role seeding still runs. Increment the version for every role change in each affected environment, and use `display_name` for a visible rename. Removing a role or permission from input does not by itself guarantee deletion; destructive seeding must be allowed.
+
+Relationship repair is an explicit operator action, not part of normal init or application startup. The separately invoked `seed-roles-perms-groups` job uses `--roles --force-create-relationships`; it is not run automatically by normal init. The command also supports `--force-update-relationships`. These options are mutually exclusive: force-create emits current relationships for unchanged existing roles, while force-update also rebuilds their V1 access. Both require relationship replication to be enabled to emit events, and an event alone does not prove downstream replication succeeded. Check replication health before and after repair.
+
+For the full contract, operational commands, deletion safeguards, and replication details, see [insights-rbac configuration consumption and seeding](https://github.com/project-kessel/insights-rbac/blob/master/docs/configuration-consumption.md).
+
+### Selecting Config Locally
+
+For the insights-rbac full local stack, run `make docker-local-full-up rbac=local rbac-config=<source>` from the service checkout. `upstream` selects the upstream master stage ConfigMap and schema; `local` selects a checkout (default `../rbac-config`) and builds its stage schema; a commit SHA or project-kessel/rbac-config PR URL selects that revision. A local checkout must already contain `_private/configmaps/stage/rbac-config.yml`; editing source JSON alone does not regenerate it. Local preparation extracts its `objects[0].data` entries as role files; the local stack runs migrations and plain seeds. It does not deploy ConfigMaps or automatically apply repair flags. See [source selection](https://github.com/project-kessel/insights-rbac/blob/master/README.md#source-selection) and the service contract for setup details.
 
 ## Permission Configuration
 
