@@ -4,6 +4,7 @@ This repository (`rbac-config`) holds the declarative JSON configurations for ro
 
 ## Docs Index
 
+- [Architecture](ARCHITECTURE.md): Configuration and schema pipelines, migration inventory, and deployment.
 - [Security Guidelines](docs/security-guidelines.md): Permission format, role flags, privilege escalation risks, and CI validation security checks.
 - [API Contracts Guidelines](docs/api-contracts-guidelines.md): JSON schema contracts for permission and role files, field specifications, and naming conventions.
 - [Database Guidelines](docs/database-guidelines.md): How configs seed into tenant databases, version-triggered updates, and the Kessel/SpiceDB authorization model.
